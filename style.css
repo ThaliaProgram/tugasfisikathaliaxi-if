@@ -1,0 +1,203 @@
+body {
+  background-image: url(galaxy.jpeg);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* so content stacks from top */
+  margin: 0;
+  min-height: 90vh; /* allow scrolling if taller than screen */
+}
+
+video {
+  width: 100%;
+  max-height: 90vh; /* prevent video from overflowing screen */
+  object-fit: cover; /* cover but keep aspect */
+  display: block;
+}
+
+/* SLIDER */
+
+/* General slider styling */
+input[type="range"] {
+-webkit-appearance: none; /* Chrome, Safari */
+  -moz-appearance: none;    /* Firefox */
+  appearance: none;
+  width: 100%;
+  height: 8px;              /* track thickness */
+  background: #444;         /* track background color */
+  border-radius: 5px;
+  outline: none;
+  margin-top: 10px;
+}
+
+/* Track (line) */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  background: linear-gradient(to right, #f1ffbb, #ff6aee); /* gradient color */
+  border-radius: 5px;
+}
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  background: linear-gradient(to right, #f1ffbb, #ff6aee);
+  border-radius: 5px;
+}
+
+/* Thumb (the draggable circle) */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #006aff;
+  cursor: pointer;
+  margin-top: -6px; /* align thumb with track */
+}
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #0062ff;
+  cursor: pointer;
+}
+
+/* SLIDER */
+
+#distance {
+  margin-top: 15px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.text1{
+    font-size: 30px;
+}
+
+.text2{
+    font-size: 30px;
+}
+
+
+
+.butpop{
+    right: 1%;
+    position: fixed;
+    display: flex;
+    padding: 10px;
+}
+
+/* Popup background (overlay) */
+.popup {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6); /* semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Inner box */
+.popup-content {
+  background: #fff;
+  color: #111;
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: pop 0.3s ease-out;
+}
+
+/* Close (X) button */
+.popup .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #444;
+}
+
+.popup .close:hover {
+  color: red;
+}
+
+/* Popup animation */
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+
+
+
+
+
+/* popup2 */
+
+.butpop2 {
+    top: 6%;
+    right: 1%;
+    position: fixed;
+    display: flex;
+    padding: 10px;
+}
+
+/* Popup background (overlay) */
+.popup2 {
+  display: none; /* hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6); /* semi-transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Inner box */
+.popup-content2 {
+  background: #fff;
+  color: #111;
+  padding: 20px;
+  border-radius: 12px;
+  position: relative;
+  width: 500px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: pop 0.3s ease-out;
+}
+
+/* Close (X) button */
+.popup2 .close2 {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #444;
+}
+
+.popup2 .close2:hover {
+  color: red;
+}
+
+/* Popup animation */
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}

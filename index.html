@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fisika VIDIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Custom fonts for this template-->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <link href="style.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+
+  <br>
+
+<!-- 🔘 Button to open popup -->
+<button id="openPopup" class="butpop" > <i class="fa-solid fa-file"></i> Formula</button>
+
+<!-- 📦 Popup box -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span class="close">&times;</span>
+    <h2>Formula</h2>
+    <p>Rute 1 : 110+440+750+500+700+300 = 2800 m/ 2.8 km
+    </p>
+    <p>Rute 2 : 110+440+650+500+1000+500+700+300 = 4200 m/ 4.2 km</p>
+  </div>
+</div>
+
+<!-- 🔘 Button to open popup -->
+<button id="openPopup2" class="butpop2" > <i class="fa-solid fa-file"></i> More...</button>
+
+<!-- 📦 Popup box -->
+<div id="popup2" class="popup2">
+  <div class="popup-content2">
+    <span class="close2">&times;</span>
+    <h2>Information</h2>
+    <p>jarak adalah total panjang lintasan yang ditempuh suatu benda
+    </p>
+    <p>perpindahan adalah perubahan posisi suatu benda dari titik awal ke titik akhir, yang merupakan besaran vektor karena memiliki nilai dan arah.</p>
+    <p>Sifat vektor adalah dapat dipindahkan, diuraikan, dpt dioperasikan mat spt, +,-,*</p>
+  </div>
+</div>
+
+<h1>project by : Thalia AJ / XI-IF / 16</h1>
+<p>SMA Gloria 1 -> SMA Dharma Mulya</p>
+
+
+<h2>Rute 1</h2>
+
+<div id="rute1" class="rute">    
+
+<video id="myVideo1">
+    <source src="SKALARUTE1.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+</video>
+
+<!-- Custom controls -->
+<button id="playBtn1">▶ Play</button>
+
+<!-- Slider -->
+ <input type="range" id="slider1" min="0" value="0" step="0.1">
+    <!-- Distance -->
+  <div id="distance1" class="text1">0 m</div>
+
+</div>
+
+<button id="changeRute" onclick="change()">
+    SWITCH RUTE
+</button>
+
+<h2>Rute 2</h2>
+
+<div id="rute2" class="rute">
+
+  <video id="myVideo2">
+    <source src="SKALARUTE2.mp4" type="video/mp4">
+  </video>
+
+  <!-- Custom controls -->
+  <button id="playBtn2">▶ Play</button>
+
+ <!-- SLider 2 -->
+  <input type="range" id="slider2" min="0" value="0" step="0.1">
+
+ <!-- distance -->
+  <div id="distance2" class="text2">0 m</div>
+</div>
+
+<script>
+  const popup = document.getElementById("popup");
+  const openBtn = document.getElementById("openPopup");
+  const closeBtn = document.querySelector(".popup .close");
+
+  // Open popup
+  openBtn.addEventListener("click", () => {
+    popup.style.display = "flex";
+  });
+
+  // Close popup (X button)
+  closeBtn.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  // Close popup when clicking outside box
+  window.addEventListener("click", (e) => {
+    if (e.target === popup) {
+      popup.style.display = "none";
+    }
+  });
+</script>
+
+<script>
+  const popup2 = document.getElementById("popup2");
+  const openBtn2 = document.getElementById("openPopup2");
+  const closeBtn2 = document.querySelector(".popup2 .close2");
+
+  // Open popup
+  openBtn2.addEventListener("click", () => {
+    popup2.style.display = "flex";
+  });
+
+  // Close popup (X button)
+  closeBtn2.addEventListener("click", () => {
+    popup2.style.display = "none";
+  });
+
+  // Close popup when clicking outside box
+  window.addEventListener("click", (e) => {
+    if (e.target === popup2) {
+      popup2.style.display = "none";
+    }
+  });
+</script>
+
+<script>
+  let currentRute = 1;
+
+  function change() {
+    if (currentRute === 1) {
+      document.getElementById("rute1").style.display = "none";  // hide first
+      document.getElementById("rute2").style.display = "block"; // show second
+      currentRute = 2;
+    } else {
+      document.getElementById("rute2").style.display = "none";  
+      document.getElementById("rute1").style.display = "block"; 
+      currentRute = 1;
+    }
+  }
+</script>
+
+<script>
+    const video = document.getElementById("myVideo1");
+    const progress = document.getElementById("slider1"); 
+    const distanceDisplay = document.getElementById("distance1");
+    const playBtn = document.getElementById("playBtn1"); // 🎯 add your play button
+
+    // Define routes (start, end, maxDistance)
+    const routes = [
+      { start: 0, end: 0.26, max: 550 },
+      { start: 0.26, end: 2.56, max: 750 },
+      { start: 2.23, end: 3.19, max: 500 },
+      { start: 3.19, end: 3.20, max: 700 },
+      { start: 3.20, end: 4.05, max: 300 }
+    ];
+
+      function calculateDistance(time) {
+      let distance = 0;
+
+        for (const route of routes) {
+          if (time >= route.end) {
+            // Finished full route → add max
+            distance += route.max;
+          } else if (time >= route.start) {
+            // Inside this route → add partial
+            const routeTime = route.end - route.start;
+            const progress = (time - route.start) / routeTime;
+            distance += route.max * Math.min(progress, 1);
+            break;
+          }
+        }
+
+        return distance;
+      }
+
+      // Update slider + distance
+    video.addEventListener("timeupdate", () => {
+      progress.value = video.currentTime;
+      progress.max = video.duration;
+
+      let distance = calculateDistance(video.currentTime);
+
+      // Show km or m
+      if (distance >= 1000) {
+        distanceDisplay.textContent = (distance / 1000).toFixed(2) + " km";
+      } else {
+        distanceDisplay.textContent = Math.floor(distance) + " m";
+      }
+    });
+
+    // Seek video when slider moves
+    progress.addEventListener("input", () => {
+      video.currentTime = progress.value;
+    });
+
+      // 🎬 Play / Pause button
+  playBtn.addEventListener("click", () => {
+    if (video.paused) {
+      video.play();
+      playBtn.textContent = "⏸ Pause";
+    } else {
+      video.pause();
+      playBtn.textContent = "▶ Play";
+    }
+  });
+  </script>
+
+<script>
+  const video2 = document.getElementById("myVideo2");
+  const progress2 = document.getElementById("slider2"); 
+  const distanceDisplay2 = document.getElementById("distance2");
+  const playBtn2 = document.getElementById("playBtn2"); // 🎯 add your play button
+
+
+  // Define routes for video2
+  const routes2 = [
+    { start: 0, end: 0.26, max: 550 },
+    { start: 0.26, end: 1.06, max: 650 },
+    { start: 1.06, end: 1.22, max: 500 },
+    { start: 1.22, end: 2.23, max: 1000 },
+    { start: 2.23, end: 3.19, max: 500 },
+    { start: 3.19, end: 3.20, max: 700 },
+    { start: 3.20, end: 4.05, max: 300 }
+  ];
+
+  function calculateDistance2(time) {
+    let distance = 0;
+
+    for (const route of routes2) {
+      if (time >= route.end) {
+        distance += route.max;
+      } else if (time >= route.start) {
+        const routeTime = route.end - route.start;
+        const progress = (time - route.start) / routeTime;
+        distance += route.max * Math.min(progress, 1);
+        break;
+      }
+    }
+
+    return distance;
+  }
+
+  // Update slider + distance for video2
+  video2.addEventListener("timeupdate", () => {
+    progress2.value = video2.currentTime;
+    progress2.max = video2.duration;
+
+    let distance = calculateDistance2(video2.currentTime);
+
+    if (distance >= 1000) {
+      distanceDisplay2.textContent = (distance / 1000).toFixed(2) + " km";
+    } else {
+      distanceDisplay2.textContent = Math.floor(distance) + " m";
+    }
+  });
+
+  // Seek video2 when slider moves
+  progress2.addEventListener("input", () => {
+    video2.currentTime = progress2.value;
+  });
+
+  // 🎬 Play / Pause button
+  playBtn2.addEventListener("click", () => {
+    if (video2.paused) {
+      video2.play();
+      playBtn2.textContent = "⏸ Pause";
+    } else {
+      video2.pause();
+      playBtn2.textContent = "▶ Play";
+    }
+  });
+</script>
+
+  
+
+
+</body>
+</html>
